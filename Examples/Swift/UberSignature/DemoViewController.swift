@@ -21,7 +21,7 @@
  */
 
 import UIKit
-import UberSignature
+import UberSignature_Swift
 
 class DemoViewController: UIViewController, SignatureDrawingViewControllerDelegate {
     
@@ -33,25 +33,30 @@ class DemoViewController: UIViewController, SignatureDrawingViewControllerDelega
         view.backgroundColor = UIColor.white
         
         signatureViewController.delegate = self
-        addChildViewController(signatureViewController)
+        addChild(signatureViewController)
         view.addSubview(signatureViewController.view)
-        signatureViewController.didMove(toParentViewController: self)
-        
+        signatureViewController.didMove(toParent: self)
+
         resetButton.addTarget(self, action: #selector(resetTapped), for: .touchUpInside)
         view.addSubview(resetButton)
-        
+
         // Constraints
-        
+
+        let sigView = signatureViewController.view!
+        sigView.translatesAutoresizingMaskIntoConstraints = false
         resetButton.translatesAutoresizingMaskIntoConstraints = false
-        view.addConstraints([
-            NSLayoutConstraint.init(item: resetButton, attribute: .top, relatedBy: .equal, toItem: view, attribute: .top, multiplier: 1, constant: 20),
-            NSLayoutConstraint.init(item: resetButton, attribute: .leading, relatedBy: .equal, toItem: view, attribute: .leading, multiplier: 1, constant: 20),
-            
-            NSLayoutConstraint.init(item: signatureViewController.view, attribute: .leading, relatedBy: .equal, toItem: view, attribute: .leading, multiplier: 1, constant: 0),
-            NSLayoutConstraint.init(item: signatureViewController.view, attribute: .trailing, relatedBy: .equal, toItem: view, attribute: .trailing, multiplier: 1, constant: 0),
-            NSLayoutConstraint.init(item: signatureViewController.view, attribute: .top, relatedBy: .equal, toItem: view, attribute: .top, multiplier: 1, constant: 0),
-            NSLayoutConstraint.init(item: signatureViewController.view, attribute: .bottom, relatedBy: .equal, toItem: view, attribute: .bottom, multiplier: 1, constant: 0),
-            ])
+
+        NSLayoutConstraint.activate([
+            // Signature fills the whole screen
+            sigView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            sigView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            sigView.topAnchor.constraint(equalTo: view.topAnchor),
+            sigView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+
+            // Reset button sits below the status bar / Dynamic Island
+            resetButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 8),
+            resetButton.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+        ])
         
         
     }
