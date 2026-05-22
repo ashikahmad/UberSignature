@@ -1,6 +1,6 @@
 ![Uber Signature](ubersignature.png)
 
-> **Maintenance mode.** This library is no longer under active development. Bug fixes may be accepted but no new features are planned. The `swift-only` branch is the recommended version — it removes all Objective-C code and adds Swift Package Manager support.
+> **Frozen.** This library is frozen and will not receive updates. It exists solely to support existing projects that depend on it until they migrate to an alternative solution. The `swift-only` branch is the recommended version — it removes all Objective-C code and adds Swift Package Manager support.
 
 Mimicking pen-on-paper signatures with a touch screen presents a difficult set of challenges.
 
