@@ -22,7 +22,7 @@ In Xcode, go to **File → Add Package Dependencies** and enter the repository U
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/uber/UberSignature.git", from: "1.0.3")
+    .package(url: "https://github.com/uber/UberSignature.git", from: "1.0.4")
 ],
 targets: [
     .target(

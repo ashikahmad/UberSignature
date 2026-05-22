@@ -21,7 +21,7 @@
  */
 
 import UIKit
-import UberSignature_Swift
+import UberSignature
 
 class DemoViewController: UIViewController, SignatureDrawingViewControllerDelegate {
     
