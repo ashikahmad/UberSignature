@@ -22,7 +22,7 @@
 
 import UIKit
 
-public protocol SignatureDrawingViewControllerDelegate: class {
+public protocol SignatureDrawingViewControllerDelegate: AnyObject {
     /// Callback when isEmpty changes, due to user drawing or reset() being called.
     func signatureDrawingViewControllerIsEmptyDidChange(controller: SignatureDrawingViewController, isEmpty: Bool)
 }
@@ -37,6 +37,7 @@ public class SignatureDrawingViewController: UIViewController {
      - parameter image: An optional starting image for the signature.
      */
     public init(image: UIImage? = nil) {
+        presetImage = image
         super.init(nibName: nil, bundle: nil)
     }
     
@@ -70,7 +71,7 @@ public class SignatureDrawingViewController: UIViewController {
      This changes when the user draws or the view is reset.
      - note: Defaults to false if there's a starting image.
      */
-    private(set) var isEmpty = true {
+    public private(set) var isEmpty = true {
         didSet {
             if isEmpty != oldValue {
                 delegate?.signatureDrawingViewControllerIsEmptyDidChange(controller: self, isEmpty: isEmpty)
